@@ -32,6 +32,10 @@ Plan a family hunt around nearby caches and keep a map of finds.
 - **90 px illustrated day/night SVG header** with light/dark theme support
 - **22 languages** with English inline and 21 lazy-loaded translation bundles
 
+## Prerequisites
+
+- Home Assistant 2024.1.0 or newer.
+
 <!-- ha-marketplace:exclude-start -->
 ## Installation
 
@@ -72,6 +76,10 @@ illustration_theme: auto # auto | day | night
 | Hunt | Map | Logbook | Mini |
 | --- | --- | --- | --- |
 | <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/juju35/ha-geocaching-card/main/screenshots/hunt-dark.png"><img src="https://raw.githubusercontent.com/juju35/ha-geocaching-card/main/screenshots/hunt.png" alt="Geocaching hunt" width="200"></picture> | <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/juju35/ha-geocaching-card/main/screenshots/map-dark.png"><img src="https://raw.githubusercontent.com/juju35/ha-geocaching-card/main/screenshots/map.png" alt="Geocaching map" width="200"></picture> | <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/juju35/ha-geocaching-card/main/screenshots/logbook-dark.png"><img src="https://raw.githubusercontent.com/juju35/ha-geocaching-card/main/screenshots/logbook.png" alt="Geocaching logbook" width="200"></picture> | <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/juju35/ha-geocaching-card/main/screenshots/mini-dark.png"><img src="https://raw.githubusercontent.com/juju35/ha-geocaching-card/main/screenshots/mini.png" alt="Geocaching mini" width="200"></picture> |
+
+## How it works
+
+Caches are sorted by distance, plotted on a lightweight SVG contour map, and tracked in the logbook view when marked as found. Unchanged `hass` updates are skipped before redrawing.
 
 ## Development
 
