@@ -1,0 +1,20 @@
+export default {
+  "card_title": "Geocaching",
+  "empty": "Nicio cutie configurată",
+  "empty_logbook": "Nicio descoperire încă",
+  "found": "Găsit",
+  "mark_found": "Notează",
+  "zoom_in": "Extinde cardul",
+  "zoom_out": "Restrânge cardul",
+  "ed_title": "Titlu",
+  "ed_layout": "Aspect",
+  "ed_illustration": "Afișează ilustrația",
+  "ed_illustration_theme": "Tema ilustrației",
+  "ed_zoom": "Extins implicit",
+  "layout_hunt": "Vânătoare",
+  "layout_map": "Hartă",
+  "layout_logbook": "Jurnal",
+  "theme_auto": "Auto (temă HA)",
+  "theme_day": "Zi",
+  "theme_night": "Noapte"
+};

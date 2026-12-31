@@ -1,0 +1,20 @@
+export default {
+  "card_title": "Geocaching",
+  "empty": "Keine Caches konfiguriert",
+  "empty_logbook": "Noch keine Funde",
+  "found": "Gefunden",
+  "mark_found": "Fund loggen",
+  "zoom_in": "Karte erweitern",
+  "zoom_out": "Karte einklappen",
+  "ed_title": "Titel",
+  "ed_layout": "Layout",
+  "ed_illustration": "Illustration anzeigen",
+  "ed_illustration_theme": "Illustrations-Thema",
+  "ed_zoom": "Standardmäßig erweitert",
+  "layout_hunt": "Suche",
+  "layout_map": "Karte",
+  "layout_logbook": "Logbuch",
+  "theme_auto": "Auto (HA-Theme)",
+  "theme_day": "Tag",
+  "theme_night": "Nacht"
+};

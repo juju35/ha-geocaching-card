@@ -1,0 +1,20 @@
+export default {
+  "card_title": "Géocaching",
+  "empty": "Aucune cache configurée",
+  "empty_logbook": "Aucune trouvaille enregistrée",
+  "found": "Trouvée",
+  "mark_found": "Trouvée !",
+  "zoom_in": "Agrandir la carte",
+  "zoom_out": "Réduire la carte",
+  "ed_title": "Titre",
+  "ed_layout": "Disposition",
+  "ed_illustration": "Afficher l’illustration",
+  "ed_illustration_theme": "Thème de l’illustration",
+  "ed_zoom": "Dépliée par défaut",
+  "layout_hunt": "Chasse",
+  "layout_map": "Carte",
+  "layout_logbook": "Carnet",
+  "theme_auto": "Auto (thème HA)",
+  "theme_day": "Jour",
+  "theme_night": "Nuit"
+};

@@ -1,0 +1,20 @@
+export default {
+  "card_title": "Geocaching",
+  "empty": "Ingen caches konfigureret",
+  "empty_logbook": "Ingen fund endnu",
+  "found": "Fundet",
+  "mark_found": "Log fund",
+  "zoom_in": "Udvid kort",
+  "zoom_out": "Skjul kort",
+  "ed_title": "Titel",
+  "ed_layout": "Layout",
+  "ed_illustration": "Vis illustration",
+  "ed_illustration_theme": "Illustrationstema",
+  "ed_zoom": "Udvidet som standard",
+  "layout_hunt": "Jagt",
+  "layout_map": "Kort",
+  "layout_logbook": "Logbog",
+  "theme_auto": "Auto (HA-tema)",
+  "theme_day": "Dag",
+  "theme_night": "Nat"
+};

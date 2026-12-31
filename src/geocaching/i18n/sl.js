@@ -1,0 +1,20 @@
+export default {
+  "card_title": "Geocaching",
+  "empty": "Ni nastavljenih zakladov",
+  "empty_logbook": "Še ni najdb",
+  "found": "Najdeno",
+  "mark_found": "Zabeleži",
+  "zoom_in": "Razširi kartico",
+  "zoom_out": "Strni kartico",
+  "ed_title": "Naslov",
+  "ed_layout": "Postavitev",
+  "ed_illustration": "Prikaži ilustracijo",
+  "ed_illustration_theme": "Tema ilustracije",
+  "ed_zoom": "Privzeto razširjeno",
+  "layout_hunt": "Lov",
+  "layout_map": "Zemljevid",
+  "layout_logbook": "Dnevnik",
+  "theme_auto": "Samodejno (HA tema)",
+  "theme_day": "Dan",
+  "theme_night": "Noč"
+};

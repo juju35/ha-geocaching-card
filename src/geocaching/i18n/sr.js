@@ -1,0 +1,20 @@
+export default {
+  "card_title": "Геокешинг",
+  "empty": "Нема конфигурисаних кешева",
+  "empty_logbook": "Још нема проналазака",
+  "found": "Пронађено",
+  "mark_found": "Забележи",
+  "zoom_in": "Прошири картицу",
+  "zoom_out": "Скупи картицу",
+  "ed_title": "Наслов",
+  "ed_layout": "Распоред",
+  "ed_illustration": "Прикажи илустрацију",
+  "ed_illustration_theme": "Тема илустрације",
+  "ed_zoom": "Подразумевано проширено",
+  "layout_hunt": "Потрага",
+  "layout_map": "Мапа",
+  "layout_logbook": "Дневник",
+  "theme_auto": "Ауто (HA тема)",
+  "theme_day": "Дан",
+  "theme_night": "Ноћ"
+};

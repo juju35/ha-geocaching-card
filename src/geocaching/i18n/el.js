@@ -1,0 +1,20 @@
+export default {
+  "card_title": "Geocaching",
+  "empty": "Δεν υπάρχουν κρύπτες",
+  "empty_logbook": "Καμία εύρεση ακόμα",
+  "found": "Βρέθηκε",
+  "mark_found": "Καταγραφή",
+  "zoom_in": "Επέκταση κάρτας",
+  "zoom_out": "Σύμπτυξη κάρτας",
+  "ed_title": "Τίτλος",
+  "ed_layout": "Διάταξη",
+  "ed_illustration": "Εμφάνιση εικονογράφησης",
+  "ed_illustration_theme": "Θέμα εικονογράφησης",
+  "ed_zoom": "Ανεπτυγμένη από προεπιλογή",
+  "layout_hunt": "Κυνήγι",
+  "layout_map": "Χάρτης",
+  "layout_logbook": "Ημερολόγιο",
+  "theme_auto": "Αυτόματο (θέμα HA)",
+  "theme_day": "Ημέρα",
+  "theme_night": "Νύχτα"
+};

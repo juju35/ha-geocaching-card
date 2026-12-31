@@ -1,0 +1,20 @@
+export default {
+  "card_title": "Geocaching",
+  "empty": "Žádné keše",
+  "empty_logbook": "Zatím žádné nálezy",
+  "found": "Nalezena",
+  "mark_found": "Zapsat",
+  "zoom_in": "Rozbalit kartu",
+  "zoom_out": "Sbalit kartu",
+  "ed_title": "Název",
+  "ed_layout": "Rozvržení",
+  "ed_illustration": "Zobrazit ilustraci",
+  "ed_illustration_theme": "Téma ilustrace",
+  "ed_zoom": "Výchozí rozbalení",
+  "layout_hunt": "Hledání",
+  "layout_map": "Mapa",
+  "layout_logbook": "Deník",
+  "theme_auto": "Auto (HA motiv)",
+  "theme_day": "Den",
+  "theme_night": "Noc"
+};

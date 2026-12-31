@@ -1,0 +1,20 @@
+export default {
+  "card_title": "Геокешинг",
+  "empty": "Схованки не налаштовані",
+  "empty_logbook": "Знахідок ще немає",
+  "found": "Знайдено",
+  "mark_found": "Позначити",
+  "zoom_in": "Розгорнути картку",
+  "zoom_out": "Згорнути картку",
+  "ed_title": "Заголовок",
+  "ed_layout": "Макет",
+  "ed_illustration": "Показати ілюстрацію",
+  "ed_illustration_theme": "Тема ілюстрації",
+  "ed_zoom": "Розгорнута за замовчуванням",
+  "layout_hunt": "Пошук",
+  "layout_map": "Мапа",
+  "layout_logbook": "Журнал",
+  "theme_auto": "Авто (тема HA)",
+  "theme_day": "День",
+  "theme_night": "Ніч"
+};

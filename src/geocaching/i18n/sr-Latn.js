@@ -1,0 +1,20 @@
+export default {
+  "card_title": "Geokešing",
+  "empty": "Nema konfigurisanih keševa",
+  "empty_logbook": "Još nema pronalazaka",
+  "found": "Pronađeno",
+  "mark_found": "Zabeleži",
+  "zoom_in": "Proširi karticu",
+  "zoom_out": "Skupi karticu",
+  "ed_title": "Naslov",
+  "ed_layout": "Raspored",
+  "ed_illustration": "Prikaži ilustraciju",
+  "ed_illustration_theme": "Tema ilustracije",
+  "ed_zoom": "Podrazumevano prošireno",
+  "layout_hunt": "Potraga",
+  "layout_map": "Mapa",
+  "layout_logbook": "Dnevnik",
+  "theme_auto": "Auto (HA tema)",
+  "theme_day": "Dan",
+  "theme_night": "Noć"
+};

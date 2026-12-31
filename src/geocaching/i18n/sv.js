@@ -1,0 +1,20 @@
+export default {
+  "card_title": "Geocaching",
+  "empty": "Inga gömmor konfigurerade",
+  "empty_logbook": "Inga fynd ännu",
+  "found": "Hittad",
+  "mark_found": "Logga fynd",
+  "zoom_in": "Expandera kort",
+  "zoom_out": "Minimera kort",
+  "ed_title": "Titel",
+  "ed_layout": "Layout",
+  "ed_illustration": "Visa illustration",
+  "ed_illustration_theme": "Illustrationstema",
+  "ed_zoom": "Expanderad som standard",
+  "layout_hunt": "Jakt",
+  "layout_map": "Karta",
+  "layout_logbook": "Loggbok",
+  "theme_auto": "Auto (HA-tema)",
+  "theme_day": "Dag",
+  "theme_night": "Natt"
+};

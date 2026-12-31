@@ -1,0 +1,20 @@
+export default {
+  "card_title": "Геокешинг",
+  "empty": "Няма конфигурирани тайници",
+  "empty_logbook": "Няма намерени тайници",
+  "found": "Намерен",
+  "mark_found": "Запиши",
+  "zoom_in": "Разгъни картата",
+  "zoom_out": "Свий картата",
+  "ed_title": "Заглавие",
+  "ed_layout": "Оформление",
+  "ed_illustration": "Покажи илюстрация",
+  "ed_illustration_theme": "Тема на илюстрацията",
+  "ed_zoom": "Разгъната по подразбиране",
+  "layout_hunt": "Търсене",
+  "layout_map": "Карта",
+  "layout_logbook": "Дневник",
+  "theme_auto": "Авто (HA тема)",
+  "theme_day": "Ден",
+  "theme_night": "Нощ"
+};

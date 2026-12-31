@@ -1,0 +1,20 @@
+export default {
+  "card_title": "Geocaching",
+  "empty": "Geen caches geconfigureerd",
+  "empty_logbook": "Nog geen vondsten",
+  "found": "Gevonden",
+  "mark_found": "Loggen",
+  "zoom_in": "Kaart uitvouwen",
+  "zoom_out": "Kaart samenvouwen",
+  "ed_title": "Titel",
+  "ed_layout": "Indeling",
+  "ed_illustration": "Illustratie tonen",
+  "ed_illustration_theme": "Illustratiethema",
+  "ed_zoom": "Standaard uitgevouwen",
+  "layout_hunt": "Zoektocht",
+  "layout_map": "Kaart",
+  "layout_logbook": "Logboek",
+  "theme_auto": "Auto (HA-thema)",
+  "theme_day": "Dag",
+  "theme_night": "Nacht"
+};
