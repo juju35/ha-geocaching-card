@@ -5,7 +5,7 @@ import { STRINGS } from "./i18n/strings.js";
 
 export const gcWords = (h) => STRINGS[h?.language] || STRINGS[h?.language?.split("-")[0]] || STRINGS.en;
 
-const esc = (v) =>
+export const esc = (v) =>
   String(v ?? "")
     .replaceAll("&", "&amp;")
     .replaceAll("<", "&lt;")
@@ -34,14 +34,9 @@ export class GeocachingCard extends HTMLElement {
     this.attachShadow({ mode: "open" });
     this._uid = `gc${++uidSeq}`;
     this._content = null;
+    this._hassSig = null;
     this._found = new Set();
     this.open = false;
-    this._onOutside = (ev) => {
-      if (this.open && !ev.composedPath().includes(this)) {
-        this.open = false;
-        this._render();
-      }
-    };
   }
 
   setConfig(config) {
@@ -53,6 +48,11 @@ export class GeocachingCard extends HTMLElement {
 
   set hass(hass) {
     this._hass = hass;
+    if (!this._config) return;
+    const ids = [];
+    const sig = [hass?.language, Boolean(hass?.themes?.darkMode), ...ids.map((id) => hass?.states?.[id])];
+    if (this._hassSig && sig.length === this._hassSig.length && sig.every((v, i) => v === this._hassSig[i])) return;
+    this._hassSig = sig;
     this._render();
   }
 
@@ -65,12 +65,10 @@ export class GeocachingCard extends HTMLElement {
   }
 
   connectedCallback() {
-    document.addEventListener("click", this._onOutside);
     this._render();
   }
 
   disconnectedCallback() {
-    document.removeEventListener("click", this._onOutside);
   }
 
   _fill(className, html) {

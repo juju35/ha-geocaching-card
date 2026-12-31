@@ -1,4 +1,4 @@
-import { gcWords } from "./card.js";
+import { esc, gcWords } from "./card.js";
 import { normalizeConfig } from "./model.js";
 
 export class GeocachingCardEditor extends HTMLElement {
@@ -15,7 +15,7 @@ export class GeocachingCardEditor extends HTMLElement {
 
   set hass(hass) {
     this._hass = hass;
-    this._render();
+    if (this._lastLang !== hass?.language) this._render();
   }
 
   _emit(patch) {
@@ -24,6 +24,7 @@ export class GeocachingCardEditor extends HTMLElement {
   }
 
   _render() {
+    this._lastLang = this._hass?.language;
     const w = gcWords(this._hass);
     const c = this._config || {};
     this.shadowRoot.innerHTML = `<style>
@@ -31,7 +32,7 @@ export class GeocachingCardEditor extends HTMLElement {
       label{display:flex;justify-content:space-between;align-items:center;gap:12px}
       input,select{padding:5px 8px;border-radius:8px;border:1px solid var(--divider-color,#ccc);background:transparent;color:inherit}
     </style><div class="ed">
-      <label><span>${w.ed_title}</span><input id="title" value="${c.title || ""}"></label>
+      <label><span>${w.ed_title}</span><input id="title" value="${esc(c.title || "")}"></label>
       <label><span>${w.ed_layout}</span><select id="layout">
         <option value="hunt" ${c.layout === "hunt" ? "selected" : ""}>${w.layout_hunt}</option>
         <option value="map" ${c.layout === "map" ? "selected" : ""}>${w.layout_map}</option>
