@@ -3,6 +3,7 @@ import { words } from "./base.js";
 const EDITOR_DEFAULTS = {
   layout: "hunt",
   illustration: true,
+  animations: true,
   illustration_theme: "auto",
   zoom: true,
 };
@@ -52,6 +53,7 @@ export class GeocachingCardEditor extends HTMLElement {
       select("layout", ["hunt", "map", "logbook"], "layout_"),
       { name: "todo_entity", selector: { entity: { domain: "todo" } } },
       { name: "illustration", selector: { boolean: {} } },
+      { name: "animations", selector: { boolean: {} } },
       select("illustration_theme", ["auto", "day", "night"], "theme_"),
       ...(this.mini ? [{ name: "zoom", selector: { boolean: {} } }] : []),
     ];
