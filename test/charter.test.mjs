@@ -54,3 +54,8 @@ test("the scene follows what the card knows", () => {
   const empty = scene({ distance: "", found: [] });
   assert.ok(!empty.includes(">km</text>") && !empty.includes("#2f9e59"));
 });
+
+test("the ground bar keeps one plain colour: the veil behind the title stops above it", () => {
+  const veil = mod.GC_CSS.match(/\.banner \.scrim \{([^}]*)\}/)[1];
+  assert.match(veil, /inset: 0 0 max\(8px, 1\.539cqw\)/);
+});
