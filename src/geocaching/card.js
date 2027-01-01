@@ -120,17 +120,16 @@ export class GeocachingCard extends CardBase {
     const sub = caches.length ? [`${foundCount}/${caches.length} ${this._t("found")}`, next && this._km(next)].filter(Boolean).join(" · ") : this._t("empty");
     const pillTxt = `${foundCount}/${caches.length}`;
 
-    const header = `<header class="banner${night ? " night" : ""}${cfg.illustration ? "" : " plain"} tone-${tone}">
-      ${cfg.illustration ? `${geocachingScene({ night, uid: this._uid, distance: next ? this._km(next).replace(/ km$/, "") || "?" : "", found: caches.slice(0, 2).map((c) => c.found) })}<div class="scrim"></div>` : ""}
-      <div class="head">
+    const look = `banner${night ? " night" : ""}${cfg.illustration ? "" : " plain"} tone-${tone}`;
+    const art = cfg.illustration ? `${geocachingScene({ night, uid: this._uid, distance: next ? this._km(next).replace(/ km$/, "") || "?" : "", found: caches.slice(0, 2).map((c) => c.found) })}<div class="scrim"></div>` : "";
+    const head = `<div class="head">
         <div class="badge">${svgPath(GC_ICONS.pin)}</div>
         <div class="titles">
           <div class="trow"><span class="name">${esc(title)}</span><span class="pill"><span class="dot"></span>${esc(pillTxt)}</span></div>
           <div class="sub">${esc(sub)}</div>
         </div>
       </div>
-      ${this.mini && cfg.zoom ? zoomButton(this.open, (k) => this._t(k)) : ""}
-    </header>`;
+      ${this.mini && cfg.zoom ? zoomButton(this.open, (k) => this._t(k)) : ""}`;
 
     let body = "";
     if (!this.mini || this.open) {
@@ -143,6 +142,6 @@ export class GeocachingCard extends CardBase {
       body = `<div class="body">${inner}</div>`;
     }
 
-    this._fill(`${dark ? "dark" : ""} tone-${tone}`.trim(), `${header}${body}`);
+    this._fill(`${dark ? "dark" : ""} tone-${tone}`.trim(), { look, art, head, body });
   }
 }
