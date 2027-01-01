@@ -35,7 +35,10 @@ const drawGeocaching = ({ night, distance, found }) => {
   const gps = shadow(0, 0, 15, 0.3) + shape("M-13 0Q-14-36-10-40H10Q14-36 13 0Z", "#e0862a") + shape("M8-40H10Q14-36 13 0H9Q11-30 8-40Z", "#b4651a") +
     rect(-9.6, -36, 19.2, 20, "#25323c", 2) + rect(6, -48, 4.6, 9, "#323d46", 1.6) + [-6, 0, 6].map((x) => disc(x, -7, 2.2, "#3a4651") +
     disc(x - 0.5, -7.6, 0.8, "#71808c")).join("");
-  const pins = found.map((ok, i) => pin(i ? 405 : 352, i ? 47 : 53, ok ? "#2f9e59" : "#e0862a", ok ? "#1f7a42" : "#b4651a")).join("");
+  // The first pin still to find: someone walks to it on the map.
+  const target = found.indexOf(false);
+  const walker = target < 0 ? "" : `<g class="walker${target ? "" : " left"}">${disc(0, 0, 4.4, "#2563eb", 'opacity=".28"') + disc(0, 0, 2.6, "#ffffff") + disc(0, 0, 1.8, "#2563eb")}</g>`;
+  const pins = found.map((ok, i) => `<g class="${i === target ? "target" : ""}">${pin(i ? 405 : 352, i ? 47 : 53, ok ? "#2f9e59" : "#e0862a", ok ? "#1f7a42" : "#b4651a")}</g>`).join("");
   const ink = night ? "#123020" : "#22402c";
   const screen = distance ? text(464, 52.5, Math.min(7.6, 27 / distance.length), ink, distance) + text(464, 60, 6, ink, "km") : line("M459 53.5L462.6 57L469 49.6", ink, 1.8);
   return {
@@ -43,7 +46,7 @@ const drawGeocaching = ({ night, distance, found }) => {
     back: cloud(232, 20, 0.7) + cloud(470, 14, 0.8) + peaks + times(6, (i) => fir(470 + i * 10, 74 + (i % 2) * 2, 26 +
       (i % 3) * 6, ["#58886a", "#6a9a78", "#88b38e"])) + times(4, (i) => fir(246 + i * 11, 75, 20 + (i % 2) * 7, ["#58886a", "#6a9a78", "#88b38e"])),
     front: shape("M270 82Q272 74 290 73.4L420 71.6Q506 71 520 77V82Z", "#8d9296") + shape("M272 78Q280 74 292 73.4L420 71.6Q500 71 518 76Q440 73.6 380 75.4T272 78Z", "#b9bdbe") +
-      line("M310 77l6 4M392 76l-4 5M462 75l8 6", "#6c7378", 0.7) + place(376, 76, map) + pins + `<g class="wide">${place(306, 79, compass, 0.92)}</g>` +
+      line("M310 77l6 4M392 76l-4 5M462 75l8 6", "#6c7378", 0.7) + place(376, 76, map) + walker + pins + `<g class="wide">${place(306, 79, compass, 0.92)}</g>` +
       place(464, 79, gps) + leaves(508, 74, 9, GREEN) + stone(492, 82, 16, 8),
     ground: meadow("#6f8f52", "#56753f"),
     glow: (night ? moon(430, 14) : "") + rect(454.4, 43, 19.2, 20, night ? "#8fd0a0" : "#cfe6c2", 2) + screen,

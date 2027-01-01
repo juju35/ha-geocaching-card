@@ -126,6 +126,7 @@ caches:
 | `todo_entity` | both | — | The to-do list that keeps what is found. Without it, no button |
 | `caches` | both | — | **YAML only.** The caches (see below) |
 | `illustration` | both | `true` | The illustrated header; `false` for a classic header with a round icon |
+| `animations` | both | `true` | Someone walks along the path of the map to the next cache, whose pin jumps. `false` stops everything that moves in this card, as the reduced motion setting of the system does for all of them |
 | `illustration_theme` | both | `auto` | `auto` (night with a dark theme, day with a light theme), `day` or `night` |
 | `zoom` | mini | `true` | Detail button at the top right: unfolds the full card and back (`false` removes it) |
 
@@ -143,6 +144,14 @@ caches:
 | `x`, `y` | spread out | Place on the sketch: `x` from 0 to 320, `y` from 0 to 84 |
 
 ## Screenshots
+
+### Animations
+
+Someone walks on the map to the next cache:
+
+| Light | Dark |
+|---|---|
+| <img src="https://raw.githubusercontent.com/juju35/ha-geocaching-card/main/screenshots/walk.gif" alt="someone walks on the map to the next cache, light" width="380"> | <img src="https://raw.githubusercontent.com/juju35/ha-geocaching-card/main/screenshots/walk-dark.gif" alt="someone walks on the map to the next cache, dark" width="380"> |
 
 ### Geocaching
 

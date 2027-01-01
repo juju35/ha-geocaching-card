@@ -64,3 +64,10 @@ test("the scene is never enlarged: on a wide card, its background goes on to the
   assert.match(mod.GC_CSS, /\.banner \.scene \{[^}]*width: max\(100%, 520px\)/);
   assert.equal(distCode.includes("xMaxYMax slice"), false);
 });
+
+test("the walk leads to the first cache still to find", () => {
+  const scene = (state) => geocachingScene({ night: false, uid: "t1", ...state });
+  assert.match(scene({ distance: "1", found: [false, true] }), /class="walker left"/);
+  assert.match(scene({ distance: "1", found: [true, false] }), /class="walker"/);
+  assert.ok(!/class="(walker|target)/.test(scene({ distance: "", found: [true, true] })));
+});

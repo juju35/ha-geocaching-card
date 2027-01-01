@@ -101,4 +101,32 @@ button:hover { background: color-mix(in srgb, var(--accent) 8%, transparent); }
   .banner .scene { display: none; }
   .grid { grid-template-columns: 1fr; }
 }
+
+/* What moves in the header. « animations: false » stops it too (card-picker.js). */
+/* Drawn by the animation alone: nothing of it shows when the card is still. */
+.scene .walker { opacity: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes walk {
+    0%, 5% { transform: translate(346px, 64px); opacity: 0; }
+    9% { opacity: 1; }
+    24% { transform: translate(360px, 54px); }
+    38% { transform: translate(376px, 50px); }
+    54% { transform: translate(390px, 62px); }
+    70% { transform: translate(405px, 48px); opacity: 1; }
+    76%, 100% { transform: translate(405px, 48px); opacity: 0; }
+  }
+  @keyframes walk-left {
+    0%, 5% { transform: translate(405px, 48px); opacity: 0; }
+    9% { opacity: 1; }
+    22% { transform: translate(390px, 62px); }
+    38% { transform: translate(376px, 50px); }
+    53% { transform: translate(360px, 54px); }
+    70% { transform: translate(352px, 59px); opacity: 1; }
+    76%, 100% { transform: translate(352px, 59px); opacity: 0; }
+  }
+  @keyframes reached { 0%, 70%, 82%, 92%, 100% { transform: none; } 76% { transform: translateY(-7px); } 87% { transform: translateY(-3px); } }
+  .scene .walker { animation: walk 8s linear infinite; }
+  .scene .walker.left { animation-name: walk-left; }
+  .scene .target { animation: reached 8s ease-in-out infinite; }
+}
 `;
