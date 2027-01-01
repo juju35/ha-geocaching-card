@@ -28,6 +28,7 @@ Plan a family hunt around nearby caches and keep a map of finds.
 
 - **Found in one tap**, kept in a to-do list of Home Assistant shared by every screen
 - **Nothing leaves your home**: the map is a drawing, no background is downloaded
+- The illustrated header shows the distance of the next cache on a receiver, and the two nearest caches as pins, green once found
 - Visual editor for both cards
 - Light and dark themes
 - 22 languages, those of Home Assistant; English is used for the others

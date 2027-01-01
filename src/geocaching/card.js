@@ -121,7 +121,7 @@ export class GeocachingCard extends CardBase {
     const pillTxt = `${foundCount}/${caches.length}`;
 
     const header = `<header class="banner${night ? " night" : ""}${cfg.illustration ? "" : " plain"} tone-${tone}">
-      ${cfg.illustration ? `${geocachingScene({ layout: cfg.layout, night, uid: this._uid })}<div class="scrim"></div>` : ""}
+      ${cfg.illustration ? `${geocachingScene({ night, uid: this._uid, distance: next ? this._km(next).replace(/ km$/, "") || "?" : "", found: caches.slice(0, 2).map((c) => c.found) })}<div class="scrim"></div>` : ""}
       <div class="head">
         <div class="badge">${svgPath(GC_ICONS.pin)}</div>
         <div class="titles">

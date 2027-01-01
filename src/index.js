@@ -4,6 +4,7 @@ import "./geocaching/base.js";
 import "./geocaching/done.js";
 import "./geocaching/model.js";
 import "./geocaching/styles.js";
+import "./geocaching/scene-kit.js";
 import "./geocaching/scene.js";
 import "./geocaching/card.js";
 import "./geocaching/mini.js";

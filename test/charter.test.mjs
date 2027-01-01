@@ -35,12 +35,22 @@ test("charter: no filled buttons, 10 px tiles, 90 px banner, 40 px badge", () =>
   assert.ok(buttonTransparent && hoverTintOk && tileRadiusOk && bannerHeightOk && badgeSizeOk);
 });
 
-test("scenes render for all 3 layouts in day and night without round halos", () => {
-  for (const layout of ["hunt", "map", "logbook"]) {
-    for (const night of [false, true]) {
-      const svg = geocachingScene({ layout, night, uid: "t1" });
-      assert.ok(svg.includes('viewBox="0 0 520 90"'));
-      assert.ok(!svg.includes("radialGradient"));
-    }
+test("the scene is drawn by day and by night, without round halos, and with ids of its own", () => {
+  for (const night of [false, true]) {
+    const svg = geocachingScene({ night, uid: "t1", ...{ distance: "0.9", found: [false, true] } });
+    assert.ok(svg.includes('viewBox="0 0 520 90"'));
+    assert.ok(!svg.includes("radialGradient"));
+    assert.ok(!/undefined|NaN|@/.test(svg));
+    assert.ok(svg.includes('id="t1-sky"') || svg.includes('id="t1sky"'));
+    assert.ok(!geocachingScene({ night, uid: "t2", ...{ distance: "0.9", found: [false, true] } }).includes('"t1'));
   }
+});
+
+test("the scene follows what the card knows", () => {
+  const scene = (state) => geocachingScene({ night: false, uid: "t1", distance: "0.9", found: [false, true], ...state });
+  assert.ok(scene().includes(">0.9</text>"));
+  assert.equal(scene({ found: [true, true] }).split("#2f9e59").length - 1, 2);
+  // Nothing left to look for, or no cache at all: no distance, no pin.
+  const empty = scene({ distance: "", found: [] });
+  assert.ok(!empty.includes(">km</text>") && !empty.includes("#2f9e59"));
 });
