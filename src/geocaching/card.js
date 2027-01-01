@@ -1,20 +1,13 @@
+import { CardBase, esc } from "./base.js";
+import { DoneList } from "./done.js";
 import { GC_ICONS, geocachingScene, svgPath, zoomButton } from "./scene.js";
 import { GC_CSS } from "./styles.js";
 import { normalizeConfig, resolveCaches } from "./model.js";
-import { STRINGS } from "./i18n/strings.js";
 
-export const gcWords = (h) => STRINGS[h?.language] || STRINGS[h?.language?.split("-")[0]] || STRINGS.en;
+export class GeocachingCard extends CardBase {
+  static prefix = "gc";
+  static css = GC_CSS;
 
-export const esc = (v) =>
-  String(v ?? "")
-    .replaceAll("&", "&amp;")
-    .replaceAll("<", "&lt;")
-    .replaceAll(">", "&gt;")
-    .replaceAll('"', "&quot;");
-
-let uidSeq = 0;
-
-export class GeocachingCard extends HTMLElement {
   static getStubConfig() {
     return {
       layout: "hunt",
@@ -29,90 +22,52 @@ export class GeocachingCard extends HTMLElement {
     return document.createElement("geocaching-card-editor");
   }
 
-  constructor() {
-    super();
-    this.attachShadow({ mode: "open" });
-    this._uid = `gc${++uidSeq}`;
-    this._content = null;
-    this._hassSig = null;
-    this._found = new Set();
-    this.open = false;
+  _normalize(config) {
+    return normalizeConfig(config);
   }
 
-  setConfig(config) {
-    this._config = normalizeConfig(config);
-    this._content = null;
-    if (this._config.zoom === false) this.open = false;
-    this._render();
+  _configured() {
+    this._done ??= new DoneList(() => this._render());
   }
 
-  set hass(hass) {
-    this._hass = hass;
-    if (!this._config) return;
-    const ids = [];
-    const sig = [hass?.language, Boolean(hass?.themes?.darkMode), ...ids.map((id) => hass?.states?.[id])];
-    if (this._hassSig && sig.length === this._hassSig.length && sig.every((v, i) => v === this._hassSig[i])) return;
-    this._hassSig = sig;
-    this._render();
+  _sync() {
+    if (this._config && this.isConnected) this._done.sync(this._hass, this._config.todo_entity);
   }
 
-  get hass() {
-    return this._hass;
+  _release() {
+    this._done?.stop();
+  }
+
+  _watched() {
+    return [this._config.todo_entity].filter(Boolean);
+  }
+
+  // Without a to-do list to keep it, nothing can be ticked off.
+  get _canTick() {
+    return Boolean(this._hass?.states?.[this._config.todo_entity]);
+  }
+
+  _act(target) {
+    const name = target.closest("[data-done]")?.dataset.done;
+    if (name) this._done.complete(this._hass, this._config.todo_entity, name);
   }
 
   getCardSize() {
     return this.mini && !this.open ? 2 : 5;
   }
 
-  connectedCallback() {
-    this._render();
-  }
-
-  disconnectedCallback() {
-  }
-
-  _fill(className, html) {
-    const content = `${className}\n${html}`;
-    if (content === this._content) return false;
-    this._content = content;
-    let card = this.shadowRoot.querySelector("ha-card");
-    if (!card) {
-      this.shadowRoot.innerHTML = `<style>${GC_CSS}</style><ha-card class="${className}">${html}</ha-card>`;
-      card = this.shadowRoot.querySelector("ha-card");
-      card.addEventListener("click", (ev) => {
-        const zoom = ev.target.closest(".zoom");
-        if (zoom) {
-          ev.stopPropagation();
-          this.open = !this.open;
-          this._render();
-          if (ev.detail === 0) this.shadowRoot.querySelector(".zoom")?.focus({ preventScroll: true });
-          return;
-        }
-        const btn = ev.target.closest("button[data-find]");
-        if (btn) {
-          this._found.add(btn.dataset.find);
-          this._render();
-        }
-      });
-      return true;
-    }
-    card.className = className;
-    card.innerHTML = html;
-    return true;
-  }
-
-  _t(key) {
-    return gcWords(this._hass)[key] ?? STRINGS.en[key] ?? key;
+  _km(c) {
+    return c.distanceKm == null ? "" : `${c.distanceKm.toLocaleString(this._hass?.language || "en")} km`;
   }
 
   _huntBody(caches) {
     if (!caches.length) return `<div class="empty">${esc(this._t("empty"))}</div>`;
     return `<div class="list">${caches
       .map((c) => {
-        const action = c.found ? `<span class="sbadge">${esc(this._t("found"))}</span>` : `<button type="button" data-find="${esc(c.code)}">${esc(this._t("mark_found"))}</button>`;
+        const action = c.found ? `<span class="sbadge">${esc(this._t("found"))}</span>` : this._canTick ? `<button type="button" data-done="${esc(c.name)}">${esc(this._t("mark_found"))}</button>` : "";
         return `<div class="tile tone-${c.tone}">
           <div class="kv"><strong>${esc(c.name)}</strong>${action}</div>
-          <div class="kv" style="margin-top:4px"><span>${esc(c.code)} · ${c.distanceKm} km</span><span>D${c.difficulty} / T${c.terrain}</span></div>
+          <div class="kv" style="margin-top:4px"><span>${esc([c.code, this._km(c)].filter(Boolean).join(" · "))}</span><span>${c.difficulty == null || c.terrain == null ? "" : `D${c.difficulty} / T${c.terrain}`}</span></div>
         </div>`;
       })
       .join("")}</div>`;
@@ -132,7 +87,7 @@ export class GeocachingCard extends HTMLElement {
       ${pins}
     </svg></div>`;
     return `<div class="list">${mapTile}${caches
-      .map((c) => `<div class="tile tone-${c.tone}"><div class="kv"><strong>${esc(c.name)}</strong><span>${c.distanceKm} km</span></div></div>`)
+      .map((c) => `<div class="tile tone-${c.tone}"><div class="kv"><strong>${esc(c.name)}</strong><span>${this._km(c)}</span></div></div>`)
       .join("")}</div>`;
   }
 
@@ -142,7 +97,7 @@ export class GeocachingCard extends HTMLElement {
     return `<div class="list">${found
       .map(
         (c) => `<div class="tile tone-ok">
-          <div class="kv"><strong>${esc(c.name)}</strong><span class="sbadge">${esc(c.size)}</span></div>
+          <div class="kv"><strong>${esc(c.name)}</strong>${c.size ? `<span class="sbadge">${esc(c.size)}</span>` : ""}</div>
           <div class="kv" style="margin-top:4px"><span>${esc(c.finder)}</span><span>${esc(c.foundDate || this._t("found"))}</span></div>
         </div>`,
       )
@@ -155,12 +110,14 @@ export class GeocachingCard extends HTMLElement {
     const hass = this._hass || { language: "en", states: {}, themes: { darkMode: false } };
     const dark = Boolean(hass.themes?.darkMode);
     const night = cfg.illustration_theme === "auto" ? dark : cfg.illustration_theme === "night";
-    const caches = resolveCaches(cfg, this._found);
+    const caches = resolveCaches(cfg, this._done.names());
     const foundCount = caches.filter((c) => c.found).length;
-    const tone = foundCount === caches.length && caches.length > 0 ? "ok" : caches.some((c) => c.distanceKm <= 2) ? "amber" : "idle";
+    const tone = foundCount === caches.length && caches.length > 0 ? "ok" : caches.some((c) => c.tone === "amber") ? "amber" : "idle";
 
     const title = cfg.title || this._t("card_title");
-    const sub = caches.length ? `${foundCount}/${caches.length} ${this._t("found")} · ${caches[0].distanceKm} km` : this._t("empty");
+    // The next one to look for: the nearest that is not found yet.
+    const next = caches.find((c) => !c.found);
+    const sub = caches.length ? [`${foundCount}/${caches.length} ${this._t("found")}`, next && this._km(next)].filter(Boolean).join(" · ") : this._t("empty");
     const pillTxt = `${foundCount}/${caches.length}`;
 
     const header = `<header class="banner${night ? " night" : ""}${cfg.illustration ? "" : " plain"} tone-${tone}">

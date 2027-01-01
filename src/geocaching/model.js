@@ -2,29 +2,31 @@
 
 const LAYOUTS = new Set(["hunt", "map", "logbook"]);
 
+const rows = (v) => (Array.isArray(v) ? v.filter((x) => x && typeof x === "object") : []);
+const num = (v) => (v == null || v === "" || !Number.isFinite(Number(v)) ? null : Number(v));
+
 export function resolveCaches(config = {}, foundSet = new Set()) {
-  const list = Array.isArray(config.caches) ? config.caches : [];
-  return list
+  return rows(config.caches)
     .map((c, idx) => {
       const code = c.code || c.id || `GC${idx + 1}`;
-      const found = Boolean(c.found || foundSet.has(code));
-      const distKm = Number(c.distance_km) || 0;
+      const found = Boolean(c.found || foundSet.has(code) || foundSet.has(c.name));
+      const distKm = num(c.distance_km);
       return {
         code,
         name: c.name || code,
         distanceKm: distKm,
-        difficulty: Number(c.difficulty) || 1.5,
-        terrain: Number(c.terrain) || 1.5,
-        size: c.size || "Regular",
+        difficulty: num(c.difficulty),
+        terrain: num(c.terrain),
+        size: c.size || "",
         foundDate: c.found_date || "",
-        finder: c.finder || "Family",
-        x: Number.isFinite(Number(c.x)) ? Number(c.x) : 45 + ((idx * 75) % 230),
-        y: Number.isFinite(Number(c.y)) ? Number(c.y) : 22 + ((idx * 29) % 44),
+        finder: c.finder || "",
+        x: num(c.x) ?? 45 + ((idx * 75) % 230),
+        y: num(c.y) ?? 22 + ((idx * 29) % 44),
         found,
-        tone: found ? "ok" : distKm <= 2 ? "amber" : "idle",
+        tone: found ? "ok" : distKm != null && distKm <= 2 ? "amber" : "idle",
       };
     })
-    .sort((a, b) => a.distanceKm - b.distanceKm);
+    .sort((a, b) => (a.distanceKm ?? Infinity) - (b.distanceKm ?? Infinity) || 0);
 }
 
 export function normalizeConfig(config = {}) {

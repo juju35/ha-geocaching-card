@@ -1,5 +1,7 @@
 import "./card-picker.js";
 import "./geocaching/i18n/strings.js";
+import "./geocaching/base.js";
+import "./geocaching/done.js";
 import "./geocaching/model.js";
 import "./geocaching/styles.js";
 import "./geocaching/scene.js";
