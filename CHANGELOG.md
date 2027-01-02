@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.1.1 - 2027-01-02
+
+### Fixes
+- Two caches of the same name are ticked off one by one. Give each its own `code`
+- No button while the to-do list does not answer, and removing the list clears what it had ticked off
+
 ## 1.1.0 - 2027-01-01
 
 ### Features

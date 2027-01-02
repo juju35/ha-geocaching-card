@@ -19,3 +19,26 @@ test("sorts caches by distance and tracks found status", () => {
   assert.equal(caches[0].tone, "ok");
   assert.equal(normalizeConfig({ layout: "bad" }).layout, "hunt");
 });
+
+test("matching labels keep separate to-do entries", () => {
+  const rows = ["a", "b"].map((key) => ({ code: key, name: "Same" }));
+  const done = new Set(["a"]);
+  const result = resolveCaches({ caches: rows }, done);
+  assert.deepEqual(result.map((row) => row.todoKey), ["a", "b"]);
+  assert.deepEqual(result.map((row) => row.found), [true, false]);
+});
+
+test("an unavailable to-do list cannot receive a completion", () => {
+  const card = Object.create(mod.GeocachingCard.prototype);
+  card._config = { todo_entity: "todo.home" };
+  const list = { state: "unavailable" };
+  card._hass = { states: { "todo.home": list } };
+  assert.equal(card._canTick, false);
+  list.state = "0";
+  assert.equal(card._canTick, true);
+});
+
+test("what was ticked off by a name now shared stays so for the first one", () => {
+  const rows = ["a", "b"].map((key) => ({ code: key, name: "Same" }));
+  assert.deepEqual(resolveCaches({ caches: rows }, new Set(["Same"])).map((row) => row.found), [true, false]);
+});

@@ -44,12 +44,13 @@ export class GeocachingCard extends CardBase {
 
   // Without a to-do list to keep it, nothing can be ticked off.
   get _canTick() {
-    return Boolean(this._hass?.states?.[this._config.todo_entity]);
+    const list = this._hass?.states?.[this._config.todo_entity];
+    return Boolean(list && !["unknown", "unavailable"].includes(list.state));
   }
 
   _act(target) {
     const name = target.closest("[data-done]")?.dataset.done;
-    if (name) this._done.complete(this._hass, this._config.todo_entity, name);
+    if (name && this._canTick) this._done.complete(this._hass, this._config.todo_entity, name);
   }
 
   getCardSize() {
@@ -64,7 +65,7 @@ export class GeocachingCard extends CardBase {
     if (!caches.length) return `<div class="empty">${esc(this._t("empty"))}</div>`;
     return `<div class="list">${caches
       .map((c) => {
-        const action = c.found ? `<span class="sbadge">${esc(this._t("found"))}</span>` : this._canTick ? `<button type="button" data-done="${esc(c.name)}">${esc(this._t("mark_found"))}</button>` : "";
+        const action = c.found ? `<span class="sbadge">${esc(this._t("found"))}</span>` : this._canTick ? `<button type="button" data-done="${esc(c.todoKey)}">${esc(this._t("mark_found"))}</button>` : "";
         return `<div class="tile tone-${c.tone}">
           <div class="kv"><strong>${esc(c.name)}</strong>${action}</div>
           <div class="kv" style="margin-top:4px"><span>${esc([c.code, this._km(c)].filter(Boolean).join(" · "))}</span><span>${c.difficulty == null || c.terrain == null ? "" : `D${c.difficulty} / T${c.terrain}`}</span></div>
