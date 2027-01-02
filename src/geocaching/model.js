@@ -8,12 +8,16 @@ const num = (v) => (v == null || v === "" || !Number.isFinite(Number(v)) ? null 
 export function resolveCaches(config = {}, foundSet = new Set()) {
   const caches = rows(config.caches);
   const counts = new Map();
+  const seen = new Set();
   for (const cache of caches) counts.set(cache.name, (counts.get(cache.name) ?? 0) + 1);
   return caches
     .map((c, idx) => {
       const code = c.code || c.id || `GC${idx + 1}`;
       const todoKey = !c.name || counts.get(c.name) > 1 ? String(code) : c.name;
-      const found = Boolean(c.found || foundSet.has(code) || foundSet.has(todoKey));
+      // Ticked off by its name before another one took the same: it is the first of them.
+      const first = !seen.has(c.name);
+      seen.add(c.name);
+      const found = Boolean(c.found || foundSet.has(code) || foundSet.has(todoKey) || (first && foundSet.has(c.name)));
       const distKm = num(c.distance_km);
       return {
         code,

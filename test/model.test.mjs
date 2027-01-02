@@ -37,3 +37,8 @@ test("an unavailable to-do list cannot receive a completion", () => {
   list.state = "0";
   assert.equal(card._canTick, true);
 });
+
+test("what was ticked off by a name now shared stays so for the first one", () => {
+  const rows = ["a", "b"].map((key) => ({ code: key, name: "Same" }));
+  assert.deepEqual(resolveCaches({ caches: rows }, new Set(["Same"])).map((row) => row.found), [true, false]);
+});
