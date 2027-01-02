@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.1.1 - 2027-01-02
 
 ### Fixes
 - Two caches of the same name are ticked off one by one. Give each its own `code`
