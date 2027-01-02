@@ -123,7 +123,7 @@ caches:
 |---|---|---|---|
 | `title` | both | `Geocaching` | Title of the card |
 | `layout` | both | `hunt` | `hunt`, `map` or `logbook` |
-| `todo_entity` | both | — | The to-do list that keeps what is found. Without it, no button |
+| `todo_entity` | both | — | The to-do list that keeps what is found. Without it, no button For duplicate labels, assign a unique `code` to each entry. The card uses it as the to-do item name. Without one, the key depends on the entry’s position. |
 | `caches` | both | — | **YAML only.** The caches (see below) |
 | `illustration` | both | `true` | The illustrated header; `false` for a classic header with a round icon |
 | `animations` | both | `true` | Someone walks along the path of the map to the next cache, whose pin jumps. `false` stops everything that moves in this card, as the reduced motion setting of the system does for all of them |

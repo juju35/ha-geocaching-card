@@ -6,13 +6,18 @@ const rows = (v) => (Array.isArray(v) ? v.filter((x) => x && typeof x === "objec
 const num = (v) => (v == null || v === "" || !Number.isFinite(Number(v)) ? null : Number(v));
 
 export function resolveCaches(config = {}, foundSet = new Set()) {
-  return rows(config.caches)
+  const caches = rows(config.caches);
+  const counts = new Map();
+  for (const cache of caches) counts.set(cache.name, (counts.get(cache.name) ?? 0) + 1);
+  return caches
     .map((c, idx) => {
       const code = c.code || c.id || `GC${idx + 1}`;
-      const found = Boolean(c.found || foundSet.has(code) || foundSet.has(c.name));
+      const todoKey = !c.name || counts.get(c.name) > 1 ? String(code) : c.name;
+      const found = Boolean(c.found || foundSet.has(code) || foundSet.has(todoKey));
       const distKm = num(c.distance_km);
       return {
         code,
+        todoKey,
         name: c.name || code,
         distanceKm: distKm,
         difficulty: num(c.difficulty),

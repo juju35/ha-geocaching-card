@@ -64,7 +64,7 @@ export class GeocachingCard extends CardBase {
     if (!caches.length) return `<div class="empty">${esc(this._t("empty"))}</div>`;
     return `<div class="list">${caches
       .map((c) => {
-        const action = c.found ? `<span class="sbadge">${esc(this._t("found"))}</span>` : this._canTick ? `<button type="button" data-done="${esc(c.name)}">${esc(this._t("mark_found"))}</button>` : "";
+        const action = c.found ? `<span class="sbadge">${esc(this._t("found"))}</span>` : this._canTick ? `<button type="button" data-done="${esc(c.todoKey)}">${esc(this._t("mark_found"))}</button>` : "";
         return `<div class="tile tone-${c.tone}">
           <div class="kv"><strong>${esc(c.name)}</strong>${action}</div>
           <div class="kv" style="margin-top:4px"><span>${esc([c.code, this._km(c)].filter(Boolean).join(" · "))}</span><span>${c.difficulty == null || c.terrain == null ? "" : `D${c.difficulty} / T${c.terrain}`}</span></div>

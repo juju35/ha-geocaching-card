@@ -19,3 +19,11 @@ test("sorts caches by distance and tracks found status", () => {
   assert.equal(caches[0].tone, "ok");
   assert.equal(normalizeConfig({ layout: "bad" }).layout, "hunt");
 });
+
+test("matching labels keep separate to-do entries", () => {
+  const rows = ["a", "b"].map((key) => ({ code: key, name: "Same" }));
+  const done = new Set(["a"]);
+  const result = resolveCaches({ caches: rows }, done);
+  assert.deepEqual(result.map((row) => row.todoKey), ["a", "b"]);
+  assert.deepEqual(result.map((row) => row.found), [true, false]);
+});
